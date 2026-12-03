@@ -103,7 +103,7 @@ section.cat{scroll-margin-top:140px}
 .about h2::after{content:"";flex:1;height:3px;background:var(--yellow);border-radius:2px}
 .about .lead{margin:0 0 12px;line-height:1.8}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:620px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:620px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .fact span{font-size:12px;color:var(--muted)}
 .fact b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -199,6 +199,8 @@ body:not(.nobar) .fab,body.sent .fab{display:none}
       <div class="fact"><span data-t="taxL">رقم التسجيل الضريبي</span><b dir="ltr" class="num">769-556-752</b><small data-t="taxS">بطاقة ضريبية سارية</small></div>
       <div class="fact"><span data-t="invL">الفواتير</span><b data-t="invB">فاتورة إلكترونية</b><small data-t="invS">معتمدة من منظومة الضرائب باسم شركتك مع كل توريد، ومعاها إذن تسليم</small></div>
       <div class="fact"><span data-t="areaL">مناطق التوصيل</span><b data-t="areaB">مصر الجديدة، مدينة نصر، القاهرة الجديدة، الشروق</b></div>
+      <div class="fact"><span data-t="timeL">ميعاد التوصيل</span><b data-t="timeB">خلال ٥ أيام</b><small data-t="timeS">من موافقتك على عرض السعر</small></div>
+      <div class="fact"><span data-t="payL">طرق الدفع</span><b data-t="payB">كل طرق الدفع</b><small data-t="payS">كاش، تحويل بنكي، أو شيك</small></div>
     </div>
     <ul class="how">
       <li data-t="how1">عرض سعر مكتوب على إيميلك قبل أي توريد.</li>
@@ -290,6 +292,8 @@ const T = {
     crL: 'Commercial Register', crS: 'Cairo Investment', taxL: 'Tax Registration No.', taxS: 'Valid tax card',
     invL: 'Invoices', invB: 'E-invoice', invS: "Issued through the Tax Authority's e-invoice system in your company's name with every delivery, with a delivery note",
     areaL: 'Delivery areas', areaB: 'Heliopolis, Nasr City, New Cairo, El Shorouk',
+    timeL: 'Delivery time', timeB: 'Within 5 days', timeS: 'of your quotation approval',
+    payL: 'Payment', payB: 'All payment methods', payS: 'Cash, bank transfer or cheque',
     how1: 'A written quotation to your email before any supply.', how2: 'Supply starts after you approve the quotation.',
     waL: 'WhatsApp/Mobile:', emL: 'Email:', clientsH: 'Our clients',
     selH: 'Selected items', back: '← Edit items', coH: 'Company details',
