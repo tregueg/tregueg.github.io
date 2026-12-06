@@ -231,7 +231,7 @@ body:not(.nobar) .fab,body.sent .fab{display:none}
         <div class="f"><label for="email" data-t="lEmail">الإيميل الرسمي للشركة <i>*</i> <small style="font-weight:400;color:var(--muted)">(هيوصلك عليه عرض السعر)</small></label><input id="email" type="email" autocomplete="email" placeholder="name@company.com"><div class="err" data-t="eEmail">اكتب إيميل صحيح</div></div>
         <div class="f full"><label for="area" data-t="lArea">المنطقة <i>*</i></label><input id="area" autocomplete="address-level2" data-tp="pArea" placeholder="مثلاً: مصر الجديدة، مدينة نصر، القاهرة الجديدة، الشروق"><div class="err" data-t="eArea">اكتب المنطقة</div></div>
         <div class="f full"><label data-t="lDl">محتاج التوريد إمتى؟</label><div class="opts" id="delivery"><label><input type="radio" name="dl" value="الأسبوع ده"><span data-t="dl1">الأسبوع ده</span></label><label><input type="radio" name="dl" value="الأسبوع الجاي"><span data-t="dl2">الأسبوع الجاي</span></label><label><input type="radio" name="dl" value="مش مستعجل" checked><span data-t="dl3">مش مستعجل</span></label></div></div>
-        <div class="f full"><label for="other" data-t="lOther">أصناف تانية مش موجودة في القايمة (اختياري)</label><textarea id="other" rows="2" data-tp="pOther" placeholder="اكتب اسم الصنف والكمية، مثلاً: شيبسي ٥ كراتين"></textarea></div>
+        <div class="f full"><label for="other" data-t="lOther">أصناف تانية مش موجودة في القايمة (اختياري)</label><textarea id="other" rows="2" data-tp="pOther" placeholder="اكتب اسم الصنف والكمية، مثلاً: بيبسي كانز عدد ٥"></textarea></div>
         <div class="f full"><label for="notes" data-t="lNotes">ملاحظات (اختياري)</label><textarea id="notes" rows="2" data-tp="pNotes" placeholder="أي حاجة عايز تقولهالنا"></textarea></div>
       </div>
       <div class="row"><button class="btn dark" type="submit" data-t="submit">اطلب عرض السعر</button></div>
@@ -302,7 +302,7 @@ const T = {
     lEmail: 'Official company email <i>*</i> <small style="font-weight:400;color:var(--muted)">(the quotation is sent here)</small>', eEmail: 'Enter a valid email',
     lArea: 'Area <i>*</i>', pArea: 'e.g. Heliopolis, Nasr City, New Cairo, El Shorouk', eArea: 'Enter the area',
     lDl: 'When do you need the supply?', dl1: 'This week', dl2: 'Next week', dl3: 'Not urgent',
-    lOther: 'Other items not in the list (optional)', pOther: 'Item name and quantity, e.g. chips, 5 cartons',
+    lOther: 'Other items not in the list (optional)', pOther: 'Item name and quantity, e.g. Pepsi cans, 5',
     lNotes: 'Notes (optional)', pNotes: 'Anything you want to tell us',
     submit: 'Request quotation',
     sentH: 'One more step: send your quotation request', ordNo: 'Order No.',
@@ -472,13 +472,28 @@ $('form').addEventListener('submit', e => {
       items: L.map(i => i.c + ' x ' + qty[i.c]).join('\n'), notes: v('notes') + (lang === 'en' ? (v('notes') ? ' ' : '') + '[EN]' : ''), other: v('other'), delivery: dl };
     const qs = Object.entries(FORM.f).filter(([k, id]) => id && vals[k]).map(([k, id]) => 'entry.' + id + '=' + encodeURIComponent(vals[k])).join('&');
     $('fm').href = FORM.url + '?usp=pp_url&' + qs;
+    pending = Object.assign({}, vals, { notes: (vals.notes ? vals.notes + ' ' : '') + '[اتبعت على واتساب]' });
     $('formrow').hidden = false; $('formnote').hidden = false;
     $('wa').className = 'btn ghost';
   }
   $('copied').hidden = true;
   show('sent');
 });
+// If the customer sends on WhatsApp (or copies the order), also record it silently through the form,
+// so it lands in the sheet and the form's email alert reaches us. Once per order.
+let pending = null;
+function record() {
+  if (!pending || !FORM.url) return;
+  const body = new URLSearchParams();
+  Object.entries(FORM.f).forEach(([k, id]) => { if (id && pending[k]) body.append('entry.' + id, pending[k]); });
+  const url = FORM.url.replace(/viewform$/, 'formResponse');
+  pending = null;
+  try { fetch(url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => { try { navigator.sendBeacon(url, body); } catch(e) {} }); }
+  catch(e) { try { navigator.sendBeacon(url, body); } catch(e2) {} }
+}
+$('wa').addEventListener('click', record);
 $('copy').onclick = () => {
+  record();
   const t = $('msg').textContent;
   const sel = () => { const r = document.createRange(); r.selectNodeContents($('msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
   try { navigator.clipboard.writeText(t).then(() => $('copied').hidden = false, sel); } catch(e) { sel(); }
