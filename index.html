@@ -36,11 +36,8 @@
 :root{
   --bg:#f6f5ef; --card:#ffffff; --ink:#141414; --muted:#6b6a60; --line:#e4e2d6;
   --brand:#141414; --onbrand:#F2E62B; --yellow:#F2E62B; --yellow-soft:#fbf8d3; --ok:#1d7a46; --ok-soft:#e5f4ea; --err:#b42318; --err-soft:#fdecea;
-  --font:'Cairo',Tahoma,'Segoe UI',sans-serif; --radius:14px; --shadow:0 6px 24px rgba(20,20,20,.10);
+  --font:'Cairo',Tahoma,'Segoe UI',sans-serif; --radius:14px; --shadow:0 6px 24px rgba(20,20,20,.10); color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121210; --card:#1c1c19; --ink:#f2f1e8; --muted:#a3a291; --line:#2f2f2a;
-  --brand:#0a0a09; --yellow-soft:#2d2b14; --ok:#4cc27e; --ok-soft:#14301f; --err:#f97066; --err-soft:#3a1714; --shadow:0 6px 24px rgba(0,0,0,.5); color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#121210; --card:#1c1c19; --ink:#f2f1e8; --muted:#a3a291; --line:#2f2f2a;
   --brand:#0a0a09; --yellow-soft:#2d2b14; --ok:#4cc27e; --ok-soft:#14301f; --err:#f97066; --err-soft:#3a1714; --shadow:0 6px 24px rgba(0,0,0,.5); color-scheme:dark}
 body.lock .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 76px)}
@@ -1021,9 +1018,9 @@ function renderSugg() {
 // searches that found nothing: sent to the visit counter when it is switched on (GoatCounter event)
 const missed = new Set(); let missT;
 function logMiss(q) { clearTimeout(missT); missT = setTimeout(() => { const k = norm(q); if (missed.has(k) || k.length < 2) return; missed.add(k); try { window.goatcounter && window.goatcounter.count({ path: 'search-miss/' + k, title: q, event: true }); } catch (e) {} }, 1500); }
-// theme toggle (follows the phone until the visitor picks one)
+// theme toggle: light by default; dark only when the visitor picks it
 function applyTheme() { const t = store.get('tregu-theme', ''); if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
-$('theme').onclick = () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; store.set('tregu-theme', dark ? 'light' : 'dark'); applyTheme(); };
+$('theme').onclick = () => { const dark = document.documentElement.dataset.theme === 'dark'; store.set('tregu-theme', dark ? 'light' : 'dark'); applyTheme(); };
 applyTheme();
 // recommend us
 document.querySelectorAll('.refer-btn').forEach(b => b.onclick = async () => { const msg = L_().referMsg;
