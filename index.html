@@ -378,7 +378,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
     <details><summary data-t="q7">ينفع أغير الكميات بعد ما يوصلني عرض السعر؟</summary><p data-t="a7">أيوه، الكميات بتتعدل بنفس سعر الوحدة طول فترة سريان العرض.</p></details>
     <details><summary data-t="q8">الصنف اللي عايزه مش موجود، أعمل إيه؟</summary><p data-t="a8">اكتبه في خانة "أصناف تانية" وإنت بتطلب، أو ابعتلنا اسمه أو صورته على واتساب، وإحنا نوفره.</p></details>
     <details><summary data-t="q9">ينفع آخد عينة الأول؟</summary><p data-t="a9">أيوه، علّم على "عايز عينة" وإنت بتطلب، وهنتواصل معاك.</p></details>
-    <details><summary data-t="q10">لو فيه نقص أو حاجة اتكسرت؟</summary><p data-t="a10">بلّغنا خلال ٤٨ ساعة من الاستلام، وهنعوضها في أسرع وقت.</p></details>
+    <details><summary data-t="q10">لو فيه نقص أو عايز أغيّر صنف بعد الاستلام؟</summary><p data-t="a10">بلّغنا خلال ٤٨ ساعة من الاستلام وقبل إصدار الفاتورة الإلكترونية، وهنعدّلها.</p></details>
   </section>
 
   <section class="wrap about" id="about" aria-labelledby="about-h">
@@ -431,7 +431,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
         <div class="f full"><label for="notes" data-t="lNotes">ملاحظات (اختياري)</label><textarea id="notes" rows="2" data-tp="pNotes" placeholder="أي حاجة عايز تقولهالنا"></textarea></div>
       </div>
       <div class="row"><button class="btn dark wide" type="submit" id="send"><span data-t="submit">ابعت طلب عرض السعر</span></button></div>
-      <p class="fine" data-t="fine">بالضغط على الزرار طلبك هيوصلنا على طول، ومفيش أي دفع دلوقتي.</p>
+      <p class="fine" data-t="fine">بمجرد ما تبعت، هنسعّر طلبك ونبعتلك عرض السعر على الإيميل اللي كتبته خلال ٢٤ ساعة. مفيش أي دفع دلوقتي.</p>
       <div class="alert" id="fail" hidden>
         <div data-t="failTxt"><b>الطلب مبعتش.</b> شكله النت ضعيف. جرّب تاني، أو ابعته على واتساب.</div>
         <div class="row"><button class="btn dark" id="retry" type="button" data-t="retry">جرّب تاني</button><a class="btn wa" id="failWa" target="_blank" rel="noopener" data-t="failWa">ابعته على واتساب</a></div>
@@ -570,7 +570,7 @@ const T = {
     q7: 'Can I change quantities after the quotation?', a7: 'Yes, quantities can change at the same unit price while the quotation is valid.',
     q8: "The item I need isn't listed. What now?", a8: 'Write it under "Other items" when ordering, or send us its name or photo on WhatsApp and we will source it.',
     q9: 'Can I get a sample first?', a9: 'Yes, tick "I want a sample" when ordering and we will contact you.',
-    q10: 'What if something is missing or broken?', a10: "Tell us within 48 hours of delivery and we'll replace it as soon as possible.",
+    q10: 'What if something is missing or I need to change an item after delivery?', a10: "Tell us within 48 hours of delivery and before the e-invoice is issued, and we'll sort it out.",
     how3: 'One supplier for all your office needs instead of many.', refer: 'Recommend us to another company',
     lSample: 'I want a sample of some items before the order', eta: '⏱ Quotation in your email within 24 hours', suggH: 'Often ordered with',
     search: 'Search by item name or code… (tea, bleach, tissues)',
@@ -591,7 +591,7 @@ const T = {
     lDl: 'When do you need the supply?', dl1: 'This week', dl2: 'Next week', dl3: 'Specific date', lDate: 'Pick the date <i>*</i>', eDate: 'Pick a date from tomorrow on',
     lOther: 'Other items not in the list (optional)', pOther: 'Item name and quantity, e.g. Pepsi cans, 5',
     lNotes: 'Notes (optional)', pNotes: 'Anything you want to tell us',
-    submit: 'Send quotation request', fine: 'Your request reaches us right away. No payment now.',
+    submit: 'Send quotation request', fine: "Once you send, we'll price your order and email the quotation to the address you entered within 24 hours. No payment now.",
     failTxt: "<b>The request was not sent.</b> Your connection may be weak. Try again, or send it on WhatsApp.", retry: 'Try again', failWa: 'Send on WhatsApp',
     sentH: 'We got your request, thank you!', ordNo: 'Order No.',
     n1: 'We received your quotation request.', n2: "We'll review the items and email you the quotation within 24 hours.", n3: 'After your approval, delivery within 5 days with the e-invoice.',
@@ -605,7 +605,7 @@ const S = {
         none: q => 'مفيش صنف باسم "' + q + '". اكتبه في خانة "أصناف تانية" وقت الطلب وإحنا نوفره.', clearSearch: 'امسح البحث',
         empty: 'السلة فاضية', emptySub: 'اختار الأصناف من تحت', sum: (n, u) => n + ' صنف', sumSub: u => u + ' وحدة · اضغط للعرض',
         items: n => '(' + n + ' صنف)', added: n => 'اتضاف للسلة ✓ ' + n, removed: 'اتشال من السلة', cleared: 'السلة اتفضت', confirmClear: 'متأكد؟ دوس تاني',
-        sending: 'بيتبعت…', sentTo: e => 'هيوصلك عرض السعر على ' + e, repeat: (no, n) => 'آخر طلب ليك ' + no + ' (' + n + ' صنف)',
+        sending: 'بيتبعت…', sentTo: e => 'هنسعّر طلبك ونبعتلك عرض السعر على ' + e + ' خلال ٢٤ ساعة.', repeat: (no, n) => 'آخر طلب ليك ' + no + ' (' + n + ' صنف)',
         fabMsg: 'السلام عليكم، عايز عرض سعر من تريجو.',
         mTitle: 'طلب عرض سعر – تريجوو', mNo: 'رقم الطلب', mDate: 'التاريخ', mCo: 'الشركة', mMob: 'الموبايل', mEm: 'الإيميل', mArea: 'المنطقة',
         mItems: 'الأصناف', mOther: 'أصناف تانية', mDl: 'التوريد', mNotes: 'ملاحظات', locale: 'ar-EG', toggle: 'English', toggleLang: 'en', close: 'اقفل', wa: 'اسألنا على واتساب', popular: 'الأكتر طلباً', allBrands: 'كل الماركات', reorder: 'اطلبه تاني', ordItems: n => n + ' صنف', notFoundWa: q => 'السلام عليكم، بدور على صنف مش لاقيه على الموقع: ' + q, missWa: 'السلام عليكم، محتاج صنف مش موجود على الموقع (هبعت اسمه أو صورته):', addShort: '+ أضف', referMsg: 'جرّب تريجو لتوريدات المكاتب والشركات: بوفيه ومنظفات وأدوات مكتبية، وعرض السعر بيوصل على الإيميل خلال ٢٤ ساعة. https://tregueg.com/?ref=share', toTop: 'لفوق', dark: 'الوضع الليلي' },
@@ -613,7 +613,7 @@ const S = {
         none: q => 'No item matches "' + q + '". Write it under "Other items" when you order and we will source it.', clearSearch: 'Clear search',
         empty: 'Basket is empty', emptySub: 'Pick items below', sum: (n, u) => n + ' items', sumSub: u => u + ' units · tap to view',
         items: n => '(' + n + ' items)', added: n => 'Added ✓ ' + n, removed: 'Removed from basket', cleared: 'Basket emptied', confirmClear: 'Sure? Tap again',
-        sending: 'Sending…', sentTo: e => "We'll email the quotation to " + e, repeat: (no, n) => 'Your last order ' + no + ' (' + n + ' items)',
+        sending: 'Sending…', sentTo: e => "We'll price your order and email the quotation to " + e + ' within 24 hours.', repeat: (no, n) => 'Your last order ' + no + ' (' + n + ' items)',
         fabMsg: 'Hello, I would like a quotation from Tregu.',
         mTitle: 'Quotation request – Tregu', mNo: 'Order No.', mDate: 'Date', mCo: 'Company', mMob: 'Mobile', mEm: 'Email', mArea: 'Area',
         mItems: 'Items', mOther: 'Other items', mDl: 'Delivery', mNotes: 'Notes', locale: 'en-GB', toggle: 'عربي', toggleLang: 'ar', close: 'Close', wa: 'Ask us on WhatsApp', popular: 'Most ordered', allBrands: 'All brands', reorder: 'Order again', ordItems: n => n + ' items', notFoundWa: q => "Hello, I'm looking for an item I couldn't find on the site: " + q, missWa: "Hello, I need an item that isn't on the site (I'll send its name or photo):", addShort: '+ Add', referMsg: 'Try TREGU for office and company supplies: buffet, cleaning and office items, with a quotation by email within 24 hours. https://tregueg.com/?ref=share', toTop: 'Top', dark: 'Dark mode' }
