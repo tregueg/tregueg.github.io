@@ -265,6 +265,21 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
 .tile .ti{width:100%;aspect-ratio:4/3;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile .ti img{max-width:86%;max-height:86%;object-fit:contain}
 .tile small{color:var(--muted);font-weight:600;font-size:11px}
+.tlink{display:inline-block;margin-top:10px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;font-size:14px;cursor:pointer;padding:4px 0}
+.trk .f{margin-bottom:10px}
+.trk .msgx{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px;line-height:1.7}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:block!important;columns:auto!important}
+.steps li{width:auto!important}
+.steps li{display:flex;gap:12px;align-items:flex-start;position:relative;padding:0 0 16px;font-size:14px;line-height:1.6;color:var(--mut)}
+.steps li:not(:last-child)::before{content:"";position:absolute;inset-inline-start:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.steps li.dn:not(:last-child)::before{background:var(--ok)}
+.steps li b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--mut)}
+.steps li.dn b{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}
+.steps li.now b{background:var(--yellow);border-color:var(--yellow);color:#141414}
+.steps li.x{color:#c0392b;font-weight:800}
+.steps li.x b{background:#c0392b;border-color:#c0392b;color:#fff}
+.past .po .tk{font-size:12px;padding:6px 10px}
 .past{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .past h3{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
 .po{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
@@ -348,6 +363,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
       <div><b>٤</b><span data-t="j4">التوريد لحد مكتبك</span><small data-t="j4s">خلال ٥ أيام</small></div>
       <div><b>٥</b><span data-t="j5">الفاتورة الإلكترونية</span><small data-t="j5s">مع التسليم</small></div>
     </div>
+    <button class="tlink trk-in" type="button" hidden data-t="trackHero">عندك طلب؟ تابع حالته من هنا ←</button>
     <div class="quote-note" data-t="note"><b>ده طلب عرض سعر، مش شراء.</b> مفيش دفع دلوقتي، والتوريد بيبدأ بعد ما توافق على عرض السعر.</div>
     <div class="past" id="past" hidden><h3><span data-t="pastH">طلباتك السابقة</span></h3><div id="pastList"></div></div>
     <div class="tiles" id="tiles"></div>
@@ -455,6 +471,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
         <li><b>٣</b><span data-t="n3">بعد موافقتك، التوريد خلال ٥ أيام والفاتورة الإلكترونية معاه.</span></li>
       </ol>
       <div class="row"><a class="btn wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-g"/></svg><span data-t="waCopy">ابعت نسخة على واتساب (اختياري)</span></a></div>
+      <div class="row trk-in" hidden><button class="btn dark wide" id="trackSent" type="button" data-t="trackBtn">تابع طلبك</button></div>
       <div class="row"><button class="btn ghost" id="copy" type="button" data-t="copy">انسخ الطلب</button><button class="btn ghost" id="again" type="button" data-t="again">طلب جديد</button></div>
       <p class="fine" id="copied" hidden data-t="copied">اتنسخ ✓</p>
       <div class="refer"><button class="btn ghost refer-btn" type="button"><span data-t="refer">رشّحنا لشركة تانية</span></button></div>
@@ -463,8 +480,28 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
     <div class="panel"><details><summary style="cursor:pointer;font-weight:800" data-t="msgH">نص الطلب</summary><pre class="msg" id="msg" dir="auto"></pre></details></div>
   </div>
 </div>
+<div id="track" hidden>
+  <div class="wrap">
+    <div class="panel trk">
+      <h3 data-t="trackH">تابع طلبك</h3>
+      <p class="fine" style="margin:0 0 10px" data-t="trackP">اكتب رقم الطلب (موجود في إيميل التأكيد) والإيميل اللي طلبت بيه.</p>
+      <div class="f"><label for="tno" data-t="lTno">رقم الطلب</label><input id="tno" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TRG-261217-120000" enterkeyhint="next"></div>
+      <div class="f"><label for="temail" data-t="lTemail">الإيميل</label><input id="temail" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" enterkeyhint="go"></div>
+      <button class="btn wide" id="tgo" type="button" data-t="tgo">اعرض الحالة</button>
+      <div class="msgx" id="terr" hidden role="alert"></div>
+    </div>
+    <div class="panel" id="tres" hidden aria-live="polite">
+      <div><span data-t="ordNo">رقم الطلب</span> <span class="ono" id="tresNo"></span></div>
+      <small class="fine" id="tresDate"></small>
+      <ol class="steps" id="tsteps"></ol>
+      <div class="mini" id="tlines"></div>
+      <div class="row" style="margin-top:12px"><a class="btn wa wide" id="twa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-g"/></svg><span data-t="tWa">اسألنا عن الطلب ده على واتساب</span></a></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost" id="tback" type="button" data-t="tback">→ ارجع للأصناف</button></div>
+  </div>
+</div>
 </main>
-<footer><span data-t="foot">تريجوو للاستثمار التجاري · TREGU</span> · <span dir="ltr">tregueg.com</span></footer>
+<footer><span data-t="foot">تريجوو للاستثمار التجاري · TREGU</span> · <span dir="ltr">tregueg.com</span><span class="trk-in" hidden> · <button class="tlink" type="button" style="margin:0;font-size:inherit" data-t="trackBtn">تابع طلبك</button></span></footer>
 
 <div class="bar" id="bar"><div class="wrap">
   <button class="sum" id="sum" type="button" disabled>
@@ -545,6 +582,7 @@ const X = {
 }
 ;
 const PREVIEW = false;
+const TRACK = "https://script.google.com/macros/s/AKfycbxRWDwgVFViznqxrVKn5ZzwdvvFIS8Mg82K336hnXi0-aoqxt90cQeUChPeezRiS88J/exec";  // Apps Script web app URL ('' = order tracking hidden)
 const WA = '201100020838';
 // Google Form: orders are posted straight to formResponse in the background (lands in the sheet + email alert).
 const FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSdajyxHIdhcs_7HrpvwOEtmh_gJKUjMEWwf_87Fii4nsPb9Eg/viewform', f: { no: '1360087231', company: '1239441054', mobile: '715068514', email: '32814086', area: '1618007502', items: '271223484', notes: '1637988355', other: '1148422998', delivery: '1107197325' } };
@@ -558,6 +596,8 @@ const T = {
     s1: 'Add items to the basket', s2: 'Enter company details', s3: 'Get the quotation by email',
     note: '<b>This is a quotation request, not a purchase.</b> No payment now. Supply starts after you approve the quotation.',
     repeatBtn: 'Order again', pastH: 'Your previous orders',
+    trackHero: 'Already ordered? Track it here →', trackBtn: 'Track your order', trackH: 'Track your order', trackP: 'Enter the order number (it is in the confirmation email) and the email you ordered with.',
+    lTno: 'Order number', lTemail: 'Email', tgo: 'Show status', tWa: 'Ask us about this order on WhatsApp', tback: '← Back to items',
     j1: 'Pick your items', j1s: 'in two minutes', j2: 'Quotation by email', j2s: 'within 24 hours', j3: 'You approve', j3s: 'no upfront payment', j4: 'Delivery to your office', j4s: 'within 5 days', j5: 'E-invoice', j5s: 'with delivery',
     missTxt: "<b>Can't find what you need?</b><br>Send us its name or a photo on WhatsApp and we'll source it and add it to your quotation.", missBtn: 'Send name or photo',
     faqH: 'FAQ',
@@ -608,7 +648,10 @@ const S = {
         sending: 'بيتبعت…', sentTo: e => 'هنسعّر طلبك ونبعتلك عرض السعر على ' + e + ' خلال ٢٤ ساعة.', repeat: (no, n) => 'آخر طلب ليك ' + no + ' (' + n + ' صنف)',
         fabMsg: 'السلام عليكم، عايز عرض سعر من تريجو.',
         mTitle: 'طلب عرض سعر – تريجوو', mNo: 'رقم الطلب', mDate: 'التاريخ', mCo: 'الشركة', mMob: 'الموبايل', mEm: 'الإيميل', mArea: 'المنطقة',
-        mItems: 'الأصناف', mOther: 'أصناف تانية', mDl: 'التوريد', mNotes: 'ملاحظات', locale: 'ar-EG', toggle: 'English', toggleLang: 'en', close: 'اقفل', wa: 'اسألنا على واتساب', popular: 'الأكتر طلباً', allBrands: 'كل الماركات', reorder: 'اطلبه تاني', ordItems: n => n + ' صنف', notFoundWa: q => 'السلام عليكم، بدور على صنف مش لاقيه على الموقع: ' + q, missWa: 'السلام عليكم، محتاج صنف مش موجود على الموقع (هبعت اسمه أو صورته):', addShort: '+ أضف', referMsg: 'جرّب تريجو لتوريدات المكاتب والشركات: بوفيه ومنظفات وأدوات مكتبية، وعرض السعر بيوصل على الإيميل خلال ٢٤ ساعة. https://tregueg.com/?ref=share', toTop: 'لفوق', dark: 'الوضع الليلي' },
+        mItems: 'الأصناف', mOther: 'أصناف تانية', mDl: 'التوريد', mNotes: 'ملاحظات', locale: 'ar-EG', toggle: 'English', toggleLang: 'en', close: 'اقفل', wa: 'اسألنا على واتساب', popular: 'الأكتر طلباً', allBrands: 'كل الماركات', reorder: 'اطلبه تاني', ordItems: n => n + ' صنف', notFoundWa: q => 'السلام عليكم، بدور على صنف مش لاقيه على الموقع: ' + q, missWa: 'السلام عليكم، محتاج صنف مش موجود على الموقع (هبعت اسمه أو صورته):', addShort: '+ أضف', referMsg: 'جرّب تريجو لتوريدات المكاتب والشركات: بوفيه ومنظفات وأدوات مكتبية، وعرض السعر بيوصل على الإيميل خلال ٢٤ ساعة. https://tregueg.com/?ref=share', toTop: 'لفوق', dark: 'الوضع الليلي',
+        track: 'تابع', tSteps: ['استلمنا طلبك وهو تحت التسعير', 'عرض السعر اتبعت على إيميلك ومستني موافقتك', 'الطلب اتأكد', 'بنجهز طلبك للتوريد', 'الطلب اتسلم', 'تم السداد، شكراً لثقتك'],
+        tCancel: 'الطلب ده اتلغى. لو ده غلط كلمنا على واتساب.', tBad: 'اكتب رقم الطلب والإيميل صح.', tNotFound: 'مش لاقيين طلب بالرقم والإيميل دول. اتأكد إنهم نفس اللي في إيميل التأكيد (لو لسه باعت، استنى دقيقة وجرّب تاني).',
+        tBusy: 'محاولات كتير على الرقم ده. جرّب تاني بعد ساعة.', tNet: 'مش قادرين نوصل دلوقتي. جرّب تاني أو كلمنا على واتساب.', tWait: 'لحظة…', tDate: d => 'اتبعت يوم ' + d, tOther: '+ أصناف تانية كتبتها', tWaMsg: n => 'السلام عليكم، بسأل عن الطلب رقم ' + n },
   en: { all: 'All', soon: 'Photo coming soon', add: 'Add to basket', less: 'Less', more: 'More', qtyOf: 'Quantity: ', remove: 'Remove',
         none: q => 'No item matches "' + q + '". Write it under "Other items" when you order and we will source it.', clearSearch: 'Clear search',
         empty: 'Basket is empty', emptySub: 'Pick items below', sum: (n, u) => n + ' items', sumSub: u => u + ' units · tap to view',
@@ -616,7 +659,10 @@ const S = {
         sending: 'Sending…', sentTo: e => "We'll price your order and email the quotation to " + e + ' within 24 hours.', repeat: (no, n) => 'Your last order ' + no + ' (' + n + ' items)',
         fabMsg: 'Hello, I would like a quotation from Tregu.',
         mTitle: 'Quotation request – Tregu', mNo: 'Order No.', mDate: 'Date', mCo: 'Company', mMob: 'Mobile', mEm: 'Email', mArea: 'Area',
-        mItems: 'Items', mOther: 'Other items', mDl: 'Delivery', mNotes: 'Notes', locale: 'en-GB', toggle: 'عربي', toggleLang: 'ar', close: 'Close', wa: 'Ask us on WhatsApp', popular: 'Most ordered', allBrands: 'All brands', reorder: 'Order again', ordItems: n => n + ' items', notFoundWa: q => "Hello, I'm looking for an item I couldn't find on the site: " + q, missWa: "Hello, I need an item that isn't on the site (I'll send its name or photo):", addShort: '+ Add', referMsg: 'Try TREGU for office and company supplies: buffet, cleaning and office items, with a quotation by email within 24 hours. https://tregueg.com/?ref=share', toTop: 'Top', dark: 'Dark mode' }
+        mItems: 'Items', mOther: 'Other items', mDl: 'Delivery', mNotes: 'Notes', locale: 'en-GB', toggle: 'عربي', toggleLang: 'ar', close: 'Close', wa: 'Ask us on WhatsApp', popular: 'Most ordered', allBrands: 'All brands', reorder: 'Order again', ordItems: n => n + ' items', notFoundWa: q => "Hello, I'm looking for an item I couldn't find on the site: " + q, missWa: "Hello, I need an item that isn't on the site (I'll send its name or photo):", addShort: '+ Add', referMsg: 'Try TREGU for office and company supplies: buffet, cleaning and office items, with a quotation by email within 24 hours. https://tregueg.com/?ref=share', toTop: 'Top', dark: 'Dark mode',
+        track: 'Track', tSteps: ['Received, being priced', 'Quotation sent to your email, awaiting your approval', 'Order confirmed', 'Preparing your delivery', 'Delivered', 'Paid, thank you'],
+        tCancel: 'This order was cancelled. If that is a mistake, message us on WhatsApp.', tBad: 'Enter a valid order number and email.', tNotFound: "We couldn't find an order with this number and email. Check they match the confirmation email (if you just ordered, wait a minute and try again).",
+        tBusy: 'Too many attempts for this number. Try again in an hour.', tNet: "We can't connect right now. Try again or message us on WhatsApp.", tWait: 'One moment…', tDate: d => 'Sent on ' + d, tOther: '+ other items you wrote', tWaMsg: n => 'Hello, I am asking about order ' + n }
 };
 const DL_EN = { 'الأسبوع ده': 'This week', 'الأسبوع الجاي': 'Next week', 'ميعاد محدد': 'Specific date' };
 
@@ -807,7 +853,7 @@ function nav(state, replace) { try { history[replace ? 'replaceState' : 'pushSta
 function show(v) {
   if (v === 'checkout' && !lines().length) v = 'shop';
   if (v === 'sent' && !lastSent) v = 'shop';
-  view = v; ['shop', 'checkout', 'sent'].forEach(x => $(x).hidden = x !== v);
+  view = v; ['shop', 'checkout', 'sent', 'track'].forEach(x => $(x).hidden = x !== v);
   $('bar').hidden = v !== 'shop'; $('totop').classList.remove('show'); $('toast').classList.remove('show');
   if (v === 'checkout') renderCheckout();
   if (v === 'shop') renderRepeat();
@@ -960,6 +1006,7 @@ function renderRepeat() {
     const pi = el('div', 'pi'); pi.append(el('b', null, o.no), el('small', null, new Date(o.t).toLocaleDateString(L_().locale) + ' · ' + L_().ordItems(num(o.lines.length))));
     const b = el('button', 'btn dark', L_().reorder); b.type = 'button';
     b.onclick = () => { o.lines.forEach(([c, q]) => setQ(c, q, true)); openSheet(); };
+    if (TRACK || PREVIEW) { const tk = el('button', 'btn ghost tk', L_().track); tk.type = 'button'; tk.onclick = () => openTrack(o.no); pi.append(document.createElement('br'), tk); }
     r.append(ths, pi, b); box.append(r);
   });
 }
@@ -1006,6 +1053,62 @@ function toolsH() { return document.querySelector('header.top').offsetHeight + d
 addEventListener('resize', hh);
 if (PREVIEW) $('pv').hidden = false;
 $('bmImg').src = document.querySelector('header.top .logo img').src;
+// ---- track your order (Apps Script web app, JSONP) ----
+const toEn = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[–—_ـ]/g, '-');
+function openTrack(no, auto) {
+  if (no) $('tno').value = no;
+  if (!$('temail').value) $('temail').value = store.get('tregu-email', '');
+  $('terr').hidden = true; $('tres').hidden = true;
+  go('track');
+  if (auto && $('tno').value && $('temail').value) trackRun();
+  else setTimeout(() => ($('tno').value ? $('temail') : $('tno')).focus(), 50);
+}
+function jsonp(url) {
+  return new Promise((ok, bad) => { const cb = 'trk' + Date.now(); const s = document.createElement('script'); let done = false;
+    const end = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+    const t = setTimeout(() => { if (!done) { done = true; end(); bad(new Error('timeout')); } }, 20000);
+    window[cb] = d => { if (done) return; done = true; end(); ok(d); };
+    s.onerror = () => { if (!done) { done = true; end(); bad(new Error('net')); } };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb; document.head.append(s); });
+}
+let trackBusy = false;
+async function trackRun() {
+  if (trackBusy) return;
+  const no = toEn($('tno').value).trim().toUpperCase().replace(/\s+/g, ''), em = $('temail').value.trim();
+  const err = m => { $('terr').textContent = m; $('terr').hidden = false; $('tres').hidden = true; };
+  if (!/^TRG-\d{6}-\d{6}$/.test(no) || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return err(L_().tBad);
+  $('tno').value = no; trackBusy = true; $('tgo').disabled = true; $('terr').hidden = true; const lbl = $('tgo').innerHTML; $('tgo').textContent = L_().tWait;
+  let d;
+  try {
+    if (TRACK) d = await jsonp(TRACK + '?no=' + encodeURIComponent(no) + '&email=' + encodeURIComponent(em));
+    else { await new Promise(r => setTimeout(r, 400)); const p = pastOrders().find(o => o.no === no) || pastOrders()[0];
+      d = { ok: true, no, stage: 1, cancelled: false, date: new Date().toISOString().slice(0, 10), delivery: '', items: p ? p.lines : [['TEA-LIP-100', 3]], other: 0 }; }
+  } catch (e) { d = { ok: false, err: 'net' }; }
+  trackBusy = false; $('tgo').disabled = false; $('tgo').innerHTML = lbl;
+  if (!d || !d.ok) return err(d && d.err === 'notfound' ? L_().tNotFound : d && d.err === 'busy' ? L_().tBusy : d && d.err === 'bad' ? L_().tBad : L_().tNet);
+  store.set('tregu-email', em);
+  $('tresNo').textContent = d.no;
+  $('tresDate').textContent = d.date ? L_().tDate(new Date(d.date + 'T12:00:00').toLocaleDateString(L_().locale)) + (d.delivery ? ' · ' + d.delivery : '') : '';
+  const ol = $('tsteps'); ol.innerHTML = '';
+  if (d.cancelled) { const li = el('li', 'x'); li.append(el('b', null, '×'), el('span', null, L_().tCancel)); ol.append(li); }
+  else L_().tSteps.forEach((t, k) => { const st = d.stage || 0, dn = st > 0 && k <= st, now = st === 0 ? k === 0 : k === st + 1;
+    const li = el('li', dn ? 'dn' : now ? 'now' : ''); li.append(el('b', null, dn ? '✓' : num(k + 1)), el('span', null, t)); ol.append(li); });
+  const box = $('tlines'); box.innerHTML = '';
+  (d.items || []).forEach(([c, q]) => { const i = BY[c]; const r = el('div', 'ln');
+    if (i) { const tx = el('div', 'tx', nm(i)); const sm = el('small'); sm.append(el('span', 'code', c)); tx.append(sm); r.append(thumb(i), tx, el('span', 'q', num(q) + ' ' + un(i))); }
+    else { r.append(el('div', 'th'), el('div', 'tx', c), el('span', 'q', num(q))); } box.append(r); });
+  if (d.other) box.append(el('p', 'fine', L_().tOther));
+  $('twa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L_().tWaMsg(d.no));
+  $('tres').hidden = false; $('tres').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('tgo').onclick = trackRun;
+$('tno').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('temail').focus(); } });
+$('temail').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); trackRun(); } });
+$('tback').onclick = () => { if (histOK && history.length > 1 && history.state && history.state.v === 'track') history.back(); else { nav({ v: 'shop' }); show('shop'); } };
+document.querySelectorAll('.trk-in').forEach(x => { x.hidden = !(TRACK || PREVIEW); const b = x.matches('button') ? x : x.querySelector('button'); if (b && b.id !== 'trackSent') b.onclick = () => openTrack(); });
+$('trackSent').onclick = () => openTrack(lastSent && lastSent.no, true);
+try { const tq = new URLSearchParams(location.search).get('track'); if (tq !== null && (TRACK || PREVIEW)) { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])track=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); setTimeout(() => openTrack(tq, true), 0); } } catch (e) {}
+
 // reorder link: ?reorder=TEA-LIP-100x3,CHL-CLR-900x2 fills the basket with those items (customer can still edit before sending)
 let reorderN = 0;
 try { const ro = new URLSearchParams(location.search).get('reorder'); if (ro) { Object.keys(qty).forEach(c => delete qty[c]);
