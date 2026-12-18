@@ -300,6 +300,12 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
 .miss-card div{flex:1 1 220px;font-size:14px;line-height:1.7}
 .miss-card b{font-size:15.5px}
 .miss-card .btn{padding:10px 14px;font-size:14px}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.way{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.way>div{flex:1;min-width:0;line-height:1.5}.way>div b{display:block;font-size:15px}.way small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.way .wn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#141414;display:grid;place-items:center;font-size:15px}
+.way .wbtn{flex:none;white-space:nowrap}
+@media(max-width:760px){.ways{grid-template-columns:1fr}.way{flex-wrap:wrap}.way .wbtn{width:100%;justify-content:center}}
 .faq{margin-top:30px}
 .faq h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:0 0 8px}
 .faq h2 small{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:600}
@@ -353,6 +359,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
   <div class="wrap hero">
     <h1 data-t="h1">اطلب عرض سعر لاحتياجات شركتك</h1>
     <p data-t="intro">اختار الأصناف والكميات، واكتب بيانات الشركة، وعرض السعر يوصلك على الإيميل خلال ٢٤ ساعة.</p>
+    <div class="ways" aria-label="طرق طلب عرض السعر">
+      <div class="way"><b class="wn">١</b><div><b data-t="w1">اختار الأصناف من الموقع</b><small data-t="w1s">صنف صنف بالكميات، وابعت الطلب في دقيقتين</small></div><a class="btn wbtn" href="#tools" id="wayPick"><span data-t="w1b">ابدأ الاختيار ↓</span></a></div>
+      <div class="way"><b class="wn">٢</b><div><b data-t="w2">أو ابعت قايمتك الجاهزة</b><small data-t="w2s">شيت Excel أو PDF بالأصناف والكميات، وإحنا نسجّله ونبعتلك العرض</small></div><a class="btn wa wbtn" id="listWa" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#wa-g"/></svg><span data-t="listBtn">ابعت القايمة واتساب</span></a></div>
+    </div>
     <div class="journey" aria-label="خطوات الطلب">
       <div><b>١</b><span data-t="j1">تختار الأصناف</span><small data-t="j1s">في دقيقتين</small></div>
       <div class="hl"><b>٢</b><span data-t="j2">عرض السعر على إيميلك</span><small data-t="j2s">خلال ٢٤ ساعة</small></div>
@@ -365,7 +375,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
     <div class="past" id="past" hidden><h3><span data-t="pastH">طلباتك السابقة</span></h3><div id="pastList"></div></div>
     <div class="tiles" id="tiles"></div>
   </div>
-  <div class="tools"><div class="wrap">
+  <div class="tools" id="tools"><div class="wrap">
     <div class="sbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input class="search" id="q" type="search" enterkeyhint="search" autocomplete="off" data-tp="search" placeholder="ابحث باسم الصنف أو الكود… (شاي، كلور، مناديل)">
@@ -383,12 +393,15 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-block:24px 11
   <section class="wrap faq" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h"><span data-t="faqH">أسئلة شائعة</span> <small>FAQ</small></h2>
     <details><summary data-t="q1">ليه الأسعار مش ظاهرة على الموقع؟</summary><p data-t="a1">علشان أسعار السوق بتتغير، وبنحب نديك أحسن سعر حسب الكميات بتاعتك. بتبعت طلبك، وبيوصلك عرض سعر مكتوب بالأسعار على إيميلك خلال ٢٤ ساعة.</p></details>
+    <details><summary data-t="q11">أسعاركم جملة؟ وبتفرق حسب الكمية؟</summary><p data-t="a11">أيوه، كل أسعارنا أسعار جملة للشركات، وسعر الوحدة بيتحدد حسب الكميات اللي بتطلبها. علشان كده بنسعّر كل طلب على كمياته، والسعر النهائي بيوصلك مكتوب في عرض السعر.</p></details>
     <details><summary data-t="q2">هيوصلني إيه بالظبط؟</summary><p data-t="a2">عرض سعر رسمي PDF باسم شركتك، فيه كل صنف بصورته وسعره والإجمالي، وشروط التوريد والسداد، ومختوم بختم تريجو. لما توافق عليه بنبدأ التوريد.</p></details>
     <details><summary data-t="q3">التوصيل بيبقى إمتى وفين؟</summary><p data-t="a3">خلال ٥ أيام من موافقتك على عرض السعر، لحد مكتبك، في مصر الجديدة ومدينة نصر والقاهرة الجديدة والشروق. لو محتاج ميعاد معين اختاره وإنت بتطلب.</p></details>
     <details><summary data-t="q4">بدفع إزاي وإمتى؟</summary><p data-t="a4">مفيش أي دفع وإنت بتطلب ولا قبل الموافقة. الدفع بتحويل بنكي أو إنستاباي أو كاش، وميعاد السداد بيبقى مكتوب في عرض السعر.</p></details>
     <details><summary data-t="q5">هاخد فاتورة؟</summary><p data-t="a5">أيوه، فاتورة إلكترونية معتمدة من منظومة الضرائب باسم شركتك مع كل توريد، ومعاها إذن تسليم بالأصناف.</p></details>
     <details><summary data-t="q6">فيه حد أدنى للطلب؟</summary><p data-t="a6">لأ، ابعت اللي محتاجه مهما كان حجمه، وهنبعتلك عرض السعر.</p></details>
     <details><summary data-t="q7">ينفع أغير الكميات بعد ما يوصلني عرض السعر؟</summary><p data-t="a7">أيوه، الكميات بتتعدل بنفس سعر الوحدة طول فترة سريان العرض.</p></details>
+    <details><summary data-t="q12">عندي قايمة جاهزة Excel أو PDF، أبعتها إزاي؟</summary><p data-t="a12">ابعتها على واتساب 011 000 20 838 بالأصناف والكميات، وإحنا نسجّلها ونبعتلك عرض السعر على الإيميل. أو اختار الأصناف بنفسك من الموقع.</p></details>
+    <details><summary data-t="q13">بطلب نفس الطلبية كل شهر، لازم أختار الأصناف من الأول؟</summary><p data-t="a13">لأ. بعد أول طلب بيوصلك على الإيميل لينك خاص بشركتك، بيفتح آخر طلب ليكم بنفس الأصناف والكميات. تعدّل اللي محتاجه وتبعت في دقيقة.</p></details>
     <details><summary data-t="q8">الصنف اللي عايزه مش موجود، أعمل إيه؟</summary><p data-t="a8">اكتبه في خانة "أصناف تانية" وإنت بتطلب، أو ابعتلنا اسمه أو صورته على واتساب، وإحنا نوفره.</p></details>
     <details><summary data-t="q9">ينفع آخد عينة الأول؟</summary><p data-t="a9">أيوه، علّم على "عايز عينة" وإنت بتطلب، وهنتواصل معاك.</p></details>
     <details><summary data-t="q10">لو فيه نقص أو عايز أغيّر صنف بعد الاستلام؟</summary><p data-t="a10">بلّغنا خلال ٤٨ ساعة من الاستلام وقبل إصدار الفاتورة الإلكترونية، وهنعدّلها.</p></details>
@@ -607,6 +620,11 @@ const T = {
     q7: 'Can I change quantities after the quotation?', a7: 'Yes, quantities can change at the same unit price while the quotation is valid.',
     q8: "The item I need isn't listed. What now?", a8: 'Write it under "Other items" when ordering, or send us its name or photo on WhatsApp and we will source it.',
     q9: 'Can I get a sample first?', a9: 'Yes, tick "I want a sample" when ordering and we will contact you.',
+    q11: 'Are your prices wholesale? Do they depend on quantity?', a11: 'Yes. All our prices are wholesale prices for companies, and the unit price depends on the quantities you order. That is why we price each request on its quantities, and you get the final prices in writing in your quotation.',
+    q12: 'I have a ready list in Excel or PDF. How do I send it?', a12: 'Send it on WhatsApp to +20 110 002 0838 with items and quantities. We enter it for you and email your quotation. Or pick the items yourself on the site.',
+    q13: 'We order the same things every month. Do we start from scratch?', a13: 'No. After your first order you get a private link for your company by email. It opens your last order with the same items and quantities; change what you need and send it in a minute.',
+    w1: 'Pick items on the site', w1s: 'Item by item with quantities, send in two minutes', w1b: 'Start picking ↓',
+    w2: 'Or send your ready list', w2s: 'An Excel sheet or PDF with items and quantities; we enter it and send your quotation', listBtn: 'Send your list on WhatsApp',
     q10: 'What if something is missing or I need to change an item after delivery?', a10: "Tell us within 48 hours of delivery and before the e-invoice is issued, and we'll sort it out.",
     how3: 'One supplier for all your office needs instead of many.', refer: 'Recommend us to another company',
     lSample: 'I want a sample of some items before the order', eta: '⏱ Quotation in your email within 24 hours', suggH: 'Often ordered with',
@@ -645,7 +663,7 @@ const S = {
         sending: 'بيتبعت…', sentTo: e => 'هنسعّر طلبك ونبعتلك عرض السعر على ' + e + ' خلال ٢٤ ساعة.', repeat: (no, n) => 'آخر طلب ليك ' + no + ' (' + n + ' صنف)',
         fabMsg: 'السلام عليكم، عايز عرض سعر من تريجو.',
         mTitle: 'طلب عرض سعر – تريجوو', mNo: 'رقم الطلب', mDate: 'التاريخ', mCo: 'الشركة', mMob: 'الموبايل', mEm: 'الإيميل', mArea: 'المنطقة',
-        mItems: 'الأصناف', mOther: 'أصناف تانية', mDl: 'التوريد', mNotes: 'ملاحظات', locale: 'ar-EG', toggle: 'English', toggleLang: 'en', close: 'اقفل', wa: 'اسألنا على واتساب', popular: 'الأكتر طلباً', allBrands: 'كل الماركات', reorder: 'اطلبه تاني', ordItems: n => n + ' صنف', notFoundWa: q => 'السلام عليكم، بدور على صنف مش لاقيه على الموقع: ' + q, missWa: 'السلام عليكم، محتاج صنف مش موجود على الموقع (هبعت اسمه أو صورته):', addShort: '+ أضف', referMsg: 'جرّب تريجو لتوريدات المكاتب والشركات: بوفيه ومنظفات وأدوات مكتبية، وعرض السعر بيوصل على الإيميل خلال ٢٤ ساعة. https://tregueg.com/?ref=share', toTop: 'لفوق', dark: 'الوضع الليلي',
+        mItems: 'الأصناف', mOther: 'أصناف تانية', mDl: 'التوريد', mNotes: 'ملاحظات', locale: 'ar-EG', toggle: 'English', toggleLang: 'en', close: 'اقفل', wa: 'اسألنا على واتساب', popular: 'الأكتر طلباً', allBrands: 'كل الماركات', reorder: 'اطلبه تاني', ordItems: n => n + ' صنف', notFoundWa: q => 'السلام عليكم، بدور على صنف مش لاقيه على الموقع: ' + q, missWa: 'السلام عليكم، محتاج صنف مش موجود على الموقع (هبعت اسمه أو صورته):', listWa: 'السلام عليكم، دي قايمة الأصناف والكميات اللي محتاجينها، عايزين عرض سعر عليها:', rLoading: 'بنجهّز طلبكم اللي فات…', rOk: (n, s) => 'جهّزنالكم آخر طلب: ' + num(n) + ' صنف بنفس الكميات. عدّل اللي محتاجه وابعت.' + (s ? ' (' + num(s) + ' صنف مبقاش موجود في القايمة)' : ''), rNotFound: 'اللينك ده مش شغال. كلمنا واتساب ونبعتلك لينك جديد.', rNet: 'معرفناش نحمّل طلبكم اللي فات. جرّب تاني بعد شوية.', addShort: '+ أضف', referMsg: 'جرّب تريجو لتوريدات المكاتب والشركات: بوفيه ومنظفات وأدوات مكتبية، وعرض السعر بيوصل على الإيميل خلال ٢٤ ساعة. https://tregueg.com/?ref=share', toTop: 'لفوق', dark: 'الوضع الليلي',
         track: 'تابع', tSteps: ['استلمنا طلبك وهو تحت التسعير', 'عرض السعر اتبعت على إيميلك ومستني موافقتك', 'الطلب اتأكد', 'بنجهز طلبك للتوريد', 'الطلب اتسلم', 'تم السداد، شكراً لثقتك'],
         tCancel: 'الطلب ده اتلغى. لو ده غلط كلمنا على واتساب.', tBad: 'اكتب رقم الطلب والإيميل صح.', tNotFound: 'مش لاقيين طلب بالرقم والإيميل دول. اتأكد إنهم نفس اللي في إيميل التأكيد (لو لسه باعت، استنى دقيقة وجرّب تاني).',
         tBusy: 'محاولات كتير على الرقم ده. جرّب تاني بعد ساعة.', tNet: 'مش قادرين نوصل دلوقتي. جرّب تاني أو كلمنا على واتساب.', tWait: 'لحظة…', tDate: d => 'اتبعت يوم ' + d, tOther: '+ أصناف تانية كتبتها', tWaMsg: n => 'السلام عليكم، بسأل عن الطلب رقم ' + n },
@@ -656,7 +674,7 @@ const S = {
         sending: 'Sending…', sentTo: e => "We'll price your order and email the quotation to " + e + ' within 24 hours.', repeat: (no, n) => 'Your last order ' + no + ' (' + n + ' items)',
         fabMsg: 'Hello, I would like a quotation from Tregu.',
         mTitle: 'Quotation request – Tregu', mNo: 'Order No.', mDate: 'Date', mCo: 'Company', mMob: 'Mobile', mEm: 'Email', mArea: 'Area',
-        mItems: 'Items', mOther: 'Other items', mDl: 'Delivery', mNotes: 'Notes', locale: 'en-GB', toggle: 'عربي', toggleLang: 'ar', close: 'Close', wa: 'Ask us on WhatsApp', popular: 'Most ordered', allBrands: 'All brands', reorder: 'Order again', ordItems: n => n + ' items', notFoundWa: q => "Hello, I'm looking for an item I couldn't find on the site: " + q, missWa: "Hello, I need an item that isn't on the site (I'll send its name or photo):", addShort: '+ Add', referMsg: 'Try TREGU for office and company supplies: buffet, cleaning and office items, with a quotation by email within 24 hours. https://tregueg.com/?ref=share', toTop: 'Top', dark: 'Dark mode',
+        mItems: 'Items', mOther: 'Other items', mDl: 'Delivery', mNotes: 'Notes', locale: 'en-GB', toggle: 'عربي', toggleLang: 'ar', close: 'Close', wa: 'Ask us on WhatsApp', popular: 'Most ordered', allBrands: 'All brands', reorder: 'Order again', ordItems: n => n + ' items', notFoundWa: q => "Hello, I'm looking for an item I couldn't find on the site: " + q, missWa: "Hello, I need an item that isn't on the site (I'll send its name or photo):", listWa: 'Hello, here is our list of items and quantities. Please send us a quotation:', rLoading: 'Loading your last order…', rOk: (n, s) => 'Your last order is ready: ' + n + ' items with the same quantities. Change what you need and send.' + (s ? ' (' + s + ' items are no longer in the catalog)' : ''), rNotFound: 'This link is not active. Message us on WhatsApp and we will send a new one.', rNet: 'We could not load your last order. Please try again shortly.', addShort: '+ Add', referMsg: 'Try TREGU for office and company supplies: buffet, cleaning and office items, with a quotation by email within 24 hours. https://tregueg.com/?ref=share', toTop: 'Top', dark: 'Dark mode',
         track: 'Track', tSteps: ['Received, being priced', 'Quotation sent to your email, awaiting your approval', 'Order confirmed', 'Preparing your delivery', 'Delivered', 'Paid, thank you'],
         tCancel: 'This order was cancelled. If that is a mistake, message us on WhatsApp.', tBad: 'Enter a valid order number and email.', tNotFound: "We couldn't find an order with this number and email. Check they match the confirmation email (if you just ordered, wait a minute and try again).",
         tBusy: 'Too many attempts for this number. Try again in an hour.', tNet: "We can't connect right now. Try again or message us on WhatsApp.", tWait: 'One moment…', tDate: d => 'Sent on ' + d, tOther: '+ other items you wrote', tWaMsg: n => 'Hello, I am asking about order ' + n }
@@ -689,7 +707,7 @@ let cat = 'all';
 const cards = {};
 
 let toastT;
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1600); }
+function toast(msg, ms) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms || 1600); }
 
 function applyStatic() {
   const t = T[lang];
@@ -922,7 +940,7 @@ function validate() {
   Object.entries(checks).forEach(([k, ok]) => { $(k).parentElement.classList.toggle('bad', !ok); if (!ok && !first) first = k; });
   if (first) { $(first).focus(); $(first).scrollIntoView({ block: 'center', behavior: 'smooth' }); return null; }
   const d = v('dlDate').split('-');
-  return { company: v('company'), mob, email: v('email'), area: v('area'), other: v('other'), notes: v('notes') + ($('sample').checked ? (v('notes') ? ' ' : '') + (lang === 'en' ? '[Wants a sample]' : '[عايز عينة]') : ''), dl: dlv === 'ميعاد محدد' ? 'ميعاد محدد: ' + d[2] + '/' + d[1] + '/' + d[0] : dlv };
+  return { company: v('company'), mob, email: v('email'), area: v('area'), other: v('other'), notes: [v('notes'), reFrom ? '[إعادة طلب ' + reFrom + ']' : '', $('sample').checked ? (lang === 'en' ? '[Wants a sample]' : '[عايز عينة]') : ''].filter(Boolean).join(' '), dl: dlv === 'ميعاد محدد' ? 'ميعاد محدد: ' + d[2] + '/' + d[1] + '/' + d[0] : dlv };
 }
 function makeNo(d) { const p = n => String(n).padStart(2, '0'); return 'TRG-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds()); }
 $('form').addEventListener('submit', async e => {
@@ -1037,7 +1055,7 @@ function fly(ph) {
     requestAnimationFrame(() => { f.style.transform = 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) scale(.3)'; f.style.opacity = '.4'; });
     setTimeout(() => f.remove(), 650); } catch (e) {}
 }
-function setMissLinks() { $('missWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L_().missWa); }
+function setMissLinks() { $('missWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L_().missWa); $('listWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L_().listWa); }
 $('lang').onclick = () => {
   lang = lang === 'ar' ? 'en' : 'ar'; store.set('tregu-lang', lang);
   applyStatic(); build(); bar(); renderRepeat(); setMissLinks();
@@ -1047,6 +1065,7 @@ $('lang').onclick = () => {
 };
 function hh() { document.documentElement.style.setProperty('--hh', document.querySelector('header.top').offsetHeight + 'px'); }
 function toolsH() { return document.querySelector('header.top').offsetHeight + document.querySelector('.tools').offsetHeight; }
+$('wayPick').onclick = (e) => { e.preventDefault(); const t = $('tools'); const y = t.getBoundingClientRect().top + scrollY - document.querySelector('header.top').offsetHeight; scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); };
 addEventListener('resize', hh);
 if (PREVIEW) $('pv').hidden = false;
 $('bmImg').src = document.querySelector('header.top .logo img').src;
@@ -1113,6 +1132,28 @@ try { const ro = new URLSearchParams(location.search).get('reorder'); if (ro) { 
   save(); nav({ v: 'shop' }, true); try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])reorder=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {} } } catch (e) {}
 applyStatic(); build(); bar(); renderRepeat(); setMissLinks();
 if (reorderN) setTimeout(() => openSheet(), 300);
+
+// company link: ?r=TOKEN opens that company's last order (items, quantities and details) from the sheet, ready to edit and send
+let reFrom = '';
+async function loadCompanyOrder(tok) {
+  toast(L_().rLoading, 20000);
+  let d;
+  try {
+    if (TRACK && !PREVIEW) d = await jsonp(TRACK + '?r=' + encodeURIComponent(tok));
+    else { await new Promise(r => setTimeout(r, 500)); d = { ok: true, no: 'TRG-261201-120000', company: 'شركة تجربة', mobile: '01000000000', email: 'buyer@example.com', area: 'مدينة نصر', items: [['TEA-LIP-100', 3], ['SUG-WHT-1KG', 10], ['OLD-ITEM-X', 2]], other: '' }; }
+  } catch (e) { d = { ok: false, err: 'net' }; }
+  if (!d || !d.ok) { toast(d && d.err === 'notfound' ? L_().rNotFound : L_().rNet, 7000); return; }
+  Object.keys(qty).forEach(c => delete qty[c]);
+  let n = 0, skip = 0;
+  (d.items || []).forEach(([c, q]) => { c = String(c).toUpperCase(); if (BY[c] && toInt(q)) { qty[c] = (qty[c] || 0) + toInt(q); n++; } else skip++; });
+  ['company', 'mobile', 'email', 'area', 'other'].forEach(k => { const x = d[k] == null ? '' : String(d[k]).trim(); if (x) { $(k).value = x; store.set('tregu-' + k, x); } });
+  reFrom = d.no || '';
+  save(); build(); bar(); if (sheetOpen) renderSheet();
+  toast(L_().rOk(n, skip), 7000);
+  if (n) setTimeout(() => openSheet(), 400);
+}
+try { const rt = new URLSearchParams(location.search).get('r'); if (rt !== null) { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])r=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash);
+  if (/^[0-9a-f]{12}$/i.test(rt.trim())) loadCompanyOrder(rt.trim().toLowerCase()); else setTimeout(() => toast(L_().rNotFound, 7000), 300); } } catch (e) {}
 </script>
 <script data-goatcounter="https://tregu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
