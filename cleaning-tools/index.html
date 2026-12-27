@@ -45,6 +45,11 @@ section>h2,.miss h2{font-size:19px;font-weight:800;line-height:1.5}section>h2{ma
 .bd{padding:9px 10px 10px;display:flex;flex-direction:column;flex:1}.bd h3{font-size:14px;font-weight:700;line-height:1.5}.en{font-size:11.5px;color:var(--muted);line-height:1.4;text-align:right}
 .un{margin:6px 0 9px;font-size:12px}.un b{background:#141414;color:#F2E62B;border-radius:4px;padding:1px 7px;font-weight:600}
 .act{margin-top:auto}
+.rs{margin-bottom:8px}.rs>span{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}.rs>div{display:flex;gap:5px}
+.rs button{flex:1;min-width:0;height:38px;padding:0 2px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 12.5px/1 var(--font);cursor:pointer;touch-action:manipulation;position:relative}
+.rs button[aria-pressed="true"]{background:#141414;color:#F2E62B;border-color:#F2E62B}
+.rs button.has::after{content:"";position:absolute;top:-3px;inset-inline-end:-3px;width:9px;height:9px;border-radius:50%;background:#1d7a46;border:1.5px solid var(--card)}
+.rs.ask>span{color:#b42318;font-weight:800}.rs.ask button{border-color:#b42318}
 .add{width:100%;height:42px;border-radius:10px;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}.add:hover{background:var(--soft)}
 .st{display:flex;gap:6px}.st button{width:42px;height:42px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;touch-action:manipulation}.st .pl{background:#141414;color:#F2E62B}
 .st input{width:100%;min-width:0;height:42px;text-align:center;border:1px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:800 16px var(--font)}
@@ -81,7 +86,7 @@ section>h2,.miss h2{font-size:19px;font-weight:800;line-height:1.5}section>h2{ma
 <footer class="wrap">تريجوو للاستثمار التجاري · TREGU · <a href="/">tregueg.com</a></footer>
 <div class="bar" id="bar" hidden><div class="wrap"><span id="sum" role="status"></span><a class="btn" href="/?basket=1">راجع الطلب وابعته</a></div></div>
 <script>(() => {
-  // same basket as the main page: { CODE: qty } in localStorage 'tregu-cart'
+  // same basket as the main page: { CODE: qty } in localStorage 'tregu-cart'. Coffee has one line per roast, key CODE~L / ~M / ~D (plain CODE = roast not chosen yet)
   const K = 'tregu-cart', $ = s => document.querySelector(s), ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
   const toInt = v => Math.max(0, Math.min(99999, parseInt(String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '')) || 0));
   let mem = {};
@@ -90,9 +95,14 @@ section>h2,.miss h2{font-size:19px;font-weight:800;line-height:1.5}section>h2{ma
   try { const t = localStorage.getItem('tregu-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   const btn = (cls, txt, label) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.setAttribute('aria-label', label); return b; };
   function set(c, v) { const o = read(); v = toInt(v); if (v) o[c] = v; else delete o[c]; write(o); paint(); }
+  const sel = {}, key = c => sel[c] ? c + '~' + sel[c] : c;
   function paint() {
     const o = read(), n = Object.values(o).filter(v => toInt(v)).length;
-    document.querySelectorAll('.it').forEach(it => { const v = toInt(o[it.dataset.c]); it.classList.toggle('on', !!v); it.querySelector('.add').hidden = !!v; it.querySelector('.st').hidden = !v;
+    document.querySelectorAll('.it').forEach(it => { const c = it.dataset.c, rs = it.querySelector('.rs'), bs = rs ? [...rs.querySelectorAll('button')] : [], has = b => toInt(o[c + '~' + b.dataset.r]);
+      if (rs && !sel[c] && !toInt(o[c])) { const b = bs.find(has); if (b) sel[c] = b.dataset.r; }
+      const v = toInt(o[key(c)]); it.classList.toggle('on', !!v || bs.some(has));
+      if (rs) { bs.forEach(b => { b.setAttribute('aria-pressed', b.dataset.r === sel[c]); b.classList.toggle('has', !!has(b)); }); const ask = !!toInt(o[c]) || (!!it.dataset.want && !sel[c]); rs.classList.toggle('ask', ask); rs.firstChild.textContent = ask ? 'اختار درجة التحميص' : 'درجة التحميص'; }
+      it.querySelector('.add').hidden = !!v; it.querySelector('.st').hidden = !v;
       const i = it.querySelector('input'); if (document.activeElement !== i) i.value = v || ''; });
     $('#bar').hidden = !n; $('#sum').textContent = n === 1 ? 'صنف واحد في طلبك' : n === 2 ? 'صنفين في طلبك' : ar(n) + (n < 11 ? ' أصناف' : ' صنف') + ' في طلبك';
   }
@@ -100,10 +110,13 @@ section>h2,.miss h2{font-size:19px;font-weight:800;line-height:1.5}section>h2{ma
     const c = it.dataset.c, name = it.dataset.n, st = document.createElement('div'); st.className = 'st'; st.hidden = true;
     const pl = btn('pl', '+', 'زوّد: ' + name), mi = btn('mi', '−', 'قلّل: ' + name), i = document.createElement('input');
     i.inputMode = 'numeric'; i.autocomplete = 'off'; i.setAttribute('aria-label', 'كمية ' + name);
-    pl.onclick = () => set(c, toInt(read()[c]) + 1); mi.onclick = () => { set(c, toInt(read()[c]) - 1); if (st.hidden) it.querySelector('.add').focus(); };
-    i.onfocus = () => i.select(); i.onchange = () => { const v = i.value; i.blur(); set(c, v); }; i.onkeydown = e => { if (e.key === 'Enter') i.blur(); };
+    pl.onclick = () => set(key(c), toInt(read()[key(c)]) + 1); mi.onclick = () => { set(key(c), toInt(read()[key(c)]) - 1); if (st.hidden) it.querySelector('.add').focus(); };
+    i.onfocus = () => i.select(); i.onchange = () => { const v = i.value; i.blur(); set(key(c), v); }; i.onkeydown = e => { if (e.key === 'Enter') i.blur(); };
     st.append(pl, i, mi); it.querySelector('.act').append(st);
-    it.querySelector('.add').onclick = () => { set(c, 1); pl.focus({ preventScroll: true }); };
+    const rs = it.querySelector('.rs');
+    if (rs) rs.querySelectorAll('button').forEach(b => b.onclick = () => { const o = read(), old = toInt(o[c]), want = it.dataset.want; delete it.dataset.want; sel[c] = b.dataset.r; const k = key(c);
+      if (old) { delete o[c]; o[k] = toInt(toInt(o[k]) + old); write(o); } else if (want && !toInt(o[k])) return set(k, 1); paint(); });
+    it.querySelector('.add').onclick = () => { if (rs && !sel[c]) { it.dataset.want = 1; paint(); rs.querySelector('button').focus({ preventScroll: true }); return; } set(key(c), 1); pl.focus({ preventScroll: true }); };
   });
   addEventListener('pageshow', paint); addEventListener('storage', paint); paint();
   if ('serviceWorker' in navigator && /(^|\.)tregueg\.com$/.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
