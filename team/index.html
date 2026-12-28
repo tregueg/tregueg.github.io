@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلبات بتتجهز | TREGU</title>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="طلبات بتتجهز"><meta property="og:site_name" content="TREGU"><meta property="og:image" content="https://tregueg.com/og-image-v3.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f6f5ef;--card:#fff;--ink:#141414;--muted:#5f5e55;--line:#dedccf;--yellow:#F2E62B;--soft:#fbf8d3;--green:#177a42;--red:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Cairo,Tahoma,"Segoe UI",sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #b8ab00;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:14px}
+header{background:var(--ink);color:#fff;border-bottom:4px solid var(--yellow);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+header img{width:40px;height:40px;border-radius:8px;background:#fff}header b{font-size:17px}
+h1{font-size:clamp(23px,6vw,32px);font-weight:800;line-height:1.35;margin-top:20px}
+.sm{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--ink);background:#fff;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.key{background:var(--ink);color:var(--yellow)}.btn:disabled{opacity:.5}
+.o h2{font-size:19px}.due{display:inline-block;background:var(--yellow);border-radius:7px;padding:1px 10px;font-weight:800;margin-top:6px}.due.late{background:var(--red);color:#fff}
+.l{border-top:1px solid var(--line);padding:12px 0}.l:last-child{padding-bottom:0}.q{font-weight:800}
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}.st button{border:1px solid var(--line);background:#fff;border-radius:9px;min-height:44px;font-size:13px;font-weight:700;padding:2px;cursor:pointer}
+.st button[aria-pressed=true]{background:var(--ink);color:var(--yellow);border-color:var(--ink)}.st button.sure{background:var(--green);color:#fff;border-color:var(--green)}.st button:disabled{opacity:.55}
+#t{position:fixed;inset:auto 14px calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;text-align:center;font-weight:700;max-width:500px;margin:0 auto}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="/icon-192.png" alt="" width="40" height="40"><b>TREGU</b></div></header>
+<main class="wrap"><h1 id="h">بنجهز الطلبات…</h1><p class="sm" id="s"></p><div id="L"></div><div class="btns"><button class="btn" id="re" type="button" hidden>تحديث</button></div></main>
+<div id="t" role="status" hidden></div>
+<script>
+// A helper's page: what is being prepared, without any price. The code after the # opens it, and it is switched off from the desk
+(() => {
+  const API = 'https://script.google.com/macros/s/AKfycbxRWDwgVFViznqxrVKn5ZzwdvvFIS8Mg82K336hnXi0-aoqxt90cQeUChPeezRiS88J/exec', $ = i => document.getElementById(i), code = () => location.hash.slice(1), ST = ['لسه', 'اتطلب', 'وصل', 'اتحمل', 'اتسلم'];
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  let k = 0, tm; const toast = m => { $('t').textContent = m; $('t').hidden = false; clearTimeout(tm); tm = setTimeout(() => $('t').hidden = true, 3500); };
+  const ask = q => new Promise((ok, no) => { const n = 'tgT' + ++k, s = document.createElement('script'), done = f => v => { clearTimeout(w); delete window[n]; s.remove(); f(v); }, w = setTimeout(() => done(no)(new Error('net')), 25000); window[n] = done(ok); s.onerror = done(no); s.src = API + '?' + new URLSearchParams({ ...q, team: code(), callback: n }); document.head.append(s); });
+  const day = s => { const [y, m, d] = s.split('-'); return new Date(+y, m - 1, +d).toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }); };
+  const today = () => new Date().toLocaleDateString('en-CA');
+  function draw(d) {
+    $('h').textContent = d.orders.length ? 'الطلبات اللي بتتجهز (' + d.orders.length + ')' : 'مفيش طلبات بتتجهز دلوقتي'; $('s').textContent = 'أهلاً ' + d.name; $('re').hidden = false;
+    $('L').replaceChildren(...d.orders.map(o => {
+      const c = el('section', 'card o'); c.append(el('h2', '', o.company), el('p', 'sm', o.no)); if (o.due) c.append(el('span', 'due' + (o.due < today() ? ' late' : ''), (o.due < today() ? 'متأخر: ' : 'التسليم: ') + day(o.due))); if (o.addr) c.append(el('p', '', o.addr));
+      o.lines.forEach(l => { const r = el('div', 'l'), p = el('p'); p.append(el('span', '', l.item + ' '), el('span', 'q', l.qty + ' ' + l.unit)); const g = el('div', 'st'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', l.item);
+        ST.forEach(s => { const b = el('button', '', s); b.type = 'button'; b.setAttribute('aria-pressed', l.stage === s); b.onclick = () => set(o, l, s, b, g); g.append(b); }); r.append(p, g); c.append(r); });
+      return c; })); }
+  async function set(o, l, s, b, g) {
+    if (l.stage === s) return; if (s === 'اتسلم' && !b.dataset.sure) { b.dataset.sure = 1; b.className = 'sure'; b.textContent = 'متأكد؟'; setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.className = ''; b.textContent = s; } }, 4000); return; }
+    [...g.children].forEach(x => x.disabled = true);
+    try { const d = await ask({ row: l.row, no: o.no, item: l.item, was: l.stage, stage: s }); if (d.ok) { draw(d); toast('اتسجل: ' + s); } else { if (d.orders) draw(d); else [...g.children].forEach(x => x.disabled = false); toast(d.err === 'moved' ? 'الطلب اتغير، اتعرض الجديد. جرّب تاني' : 'متسجلش. جرّب تاني'); if (d.err === 'off') off(); } }
+    catch (e) { [...g.children].forEach(x => x.disabled = false); toast('مش متأكدين إنها اتسجلت. دوس تحديث وراجع'); } }
+  const off = () => { $('h').textContent = 'اللينك ده مبقاش شغال'; $('s').textContent = 'اطلب لينك جديد.'; $('L').replaceChildren(); $('re').hidden = true; };
+  async function load() { if (!/^[a-f0-9]{32}$/.test(code())) return off(); $('re').disabled = true; try { const d = await ask({}); d.ok ? draw(d) : off(); } catch (e) { $('h').textContent = 'مفيش اتصال'; $('s').textContent = 'اتأكد من النت ودوس تحديث.'; $('re').hidden = false; } $('re').disabled = false; }
+  $('re').onclick = load; addEventListener('hashchange', load); load();
+})();
+</script>
+</body>
+</html>
