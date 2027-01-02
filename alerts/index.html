@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إشعارات تريجو</title>
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/alerts/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/favicon.png">
+<meta name="apple-mobile-web-app-title" content="تريجو"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#f6f5ef;--ink:#141414;--muted:#5f5e55;--line:#dedccf;--yellow:#F2E62B;--green:#177a42;--red:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Cairo,Tahoma,"Segoe UI",sans-serif;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid #b8ab00;outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding-inline:18px}
+header{background:var(--ink);color:#fff;border-bottom:4px solid var(--yellow);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}header img{width:40px;height:40px;border-radius:8px;background:#fff}header b{font-size:17px}
+h1{font-size:28px;font-weight:800;line-height:1.35;margin-top:26px}section>p{margin-top:6px}
+.sm{color:var(--muted);font-size:15px}.ok{color:var(--green)}.bad{color:var(--red);font-weight:700;min-height:1.7em}
+.btn{width:100%;border:1px solid var(--ink);background:#fff;border-radius:14px;min-height:54px;padding:8px 16px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);display:flex;align-items:center;justify-content:center;margin-top:12px}
+.btn.key{background:var(--ink);color:var(--yellow)}.btn:disabled{opacity:.55}.lnk{border:0;background:none;text-decoration:underline;color:var(--muted);min-height:48px;margin-top:8px;padding:0}
+label{display:block;font-weight:700;margin-top:18px}input{width:100%;min-height:56px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px 16px;font-size:24px;letter-spacing:4px;text-align:center;direction:ltr}
+ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}li{counter-increment:s;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);font-weight:800;display:grid;place-items:center;line-height:1}
+#new{background:var(--yellow);border-radius:20px;padding:18px;margin-top:22px}#new h1{margin:0;font-size:25px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="/icon-192.png" alt="" width="40" height="40"><b>إشعارات تريجو</b></div></header>
+<main class="wrap">
+<section id="new" hidden><h1>فيه طلب من الموقع</h1><p>مستني سعرك.</p><a class="btn key" id="go1">افتح البرنامج</a></section>
+<section id="s-wait"><h1>ثواني…</h1></section>
+<section id="s-home" hidden><h1>حط الأيقونة على الشاشة الأول</h1><p class="sm">الآيفون بيسمح بالإشعارات من الأيقونة بس.</p>
+<ol><li><span>دوس زرار المشاركة في Safari (المربع اللي طالع منه سهم). لو مش باين، دوس <b>⋯</b> تحت وبعدها <b>Share</b>.</span></li><li><span>اختار <b>Add to Home Screen</b> ودوس <b>Add</b>.</span></li><li><span>افتح أيقونة <b>تريجو</b> الجديدة من الشاشة، وكمّل من هناك.</span></li></ol></section>
+<section id="s-off" hidden><h1>شغّل إشعارات الطلبات</h1><p class="sm">أي طلب من الموقع يرن على الجهاز ده، في أي وقت.</p>
+<form id="f"><label for="code">الكود اللي معاك من Claude</label><input id="code" inputmode="numeric" autocomplete="off" maxlength="12"><button class="btn key" id="on">شغّل الإشعارات</button></form></section>
+<section id="s-on" hidden><h1 class="ok">الإشعارات شغالة</h1><p class="sm">أي طلب جديد من الموقع هيرن على الجهاز ده باسم تريجو.</p>
+<a class="btn key" id="go2">افتح البرنامج</a><button class="btn" id="try">ابعت إشعار تجربة</button><button class="btn lnk" id="off">وقّف الإشعارات على الجهاز ده</button></section>
+<section id="s-no" hidden><h1>الإشعارات مقفولة</h1><p id="why"></p></section>
+<p id="msg" class="bad" role="status"></p>
+</main>
+<script>
+(() => {
+const API = 'https://script.google.com/macros/s/AKfycbxRWDwgVFViznqxrVKn5ZzwdvvFIS8Mg82K336hnXi0-aoqxt90cQeUChPeezRiS88J/exec', $ = i => document.getElementById(i), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, icon = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+const show = k => ['wait', 'home', 'off', 'on', 'no'].forEach(x => $('s-' + x).hidden = x !== k), say = t => $('msg').textContent = t || '', keep = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } };
+const WHY = { code: 'الكود مش صح. راجعه وجرب تاني.', wait: 'اتكتب كود غلط كذا مرة. جرب بعد ساعة.', send: 'الجهاز اتسجل، بس إشعار التجربة متبعتش. ابعت لـ Claude صورة الشاشة دي.', link: 'الجهاز ده نوع إشعاراته مش معروف. قول لـ Claude.' };
+// Plain text, so the browser sends it without asking the script first
+const post = async o => (await fetch(API, { method: 'POST', body: JSON.stringify(o) })).json();
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const name = () => /iPhone/.test(navigator.userAgent) ? 'iPhone' : ios ? 'iPad' : /Android/.test(navigator.userAgent) ? 'Android' : 'لاب';
+let reg, key, sub;
+const app = u => { u = u || keep('app'); if (/^https:\/\/claude\.ai\//.test(u || '')) { keep('app', u); $('go1').href = $('go2').href = u; } $('go1').hidden = $('go2').hidden = !$('go1').href; };
+const fresh = n => { $('new').hidden = !n; if (n) history.replaceState(null, '', '/alerts/'); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {}); };
+const testSoon = async () => (await caches.open('tregu-alerts')).put('/alerts/test-until', new Response(String(Date.now() + 9e4)));
+const blocked = () => { $('why').textContent = ios ? 'افتح Settings ← Notifications ← تريجو، وشغّل Allow Notifications، وارجع هنا.' : 'دوس على العلامة اللي جنب عنوان الصفحة فوق، واسمح بالإشعارات، وحدّث الصفحة.'; show('no'); };
+
+// The code can come in the address (#12345678). It is kept for the icon too, because the icon starts with an empty store
+const fromHash = (location.hash.match(/^#(\d{6,12})$/) || [])[1];
+if (fromHash) { document.cookie = 'trgcode=' + fromHash + ';path=/alerts/;max-age=604800;secure;samesite=strict'; history.replaceState(null, '', '/alerts/'); }
+$('code').value = fromHash || (document.cookie.match(/trgcode=(\d+)/) || [])[1] || '';
+
+async function start() {
+  app(); fresh(/[?&]n=1/.test(location.search));
+  if (ios && !icon) return show('home');
+  if (!('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window)) { $('why').textContent = ios ? 'نسخة الآيفون قديمة. محتاجة iOS 16.4 أو أحدث.' : 'المتصفح ده مش بيدعم الإشعارات. جرب Chrome.'; return show('no'); }
+  await navigator.serviceWorker.register('/alerts/sw.js', { scope: '/alerts/' }); reg = await navigator.serviceWorker.ready;
+  navigator.serviceWorker.onmessage = e => fresh(/n=1/.test(e.data));
+  if (Notification.permission === 'denied') return blocked();
+  sub = Notification.permission === 'granted' ? await reg.pushManager.getSubscription() : null;
+  if (sub) { const r = await post({ do: 'check', e: sub.endpoint }).catch(() => null); if (!r) { show('on'); return say('مفيش نت دلوقتي.'); } if (r.ok) { app(r.app); return show('on'); } }
+  show('off'); await getKey();
+}
+const getKey = async () => key = key || (await (await fetch(API + '?push=key')).json()).key;
+async function turnOn(e) {
+  e.preventDefault(); const code = $('code').value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, ''); if (!code && !sub) return say('اكتب الكود الأول.');
+  $('on').disabled = true; say('');
+  try {
+    if (await Notification.requestPermission() !== 'granted') return blocked();
+    await getKey();
+    const mine = () => reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(key) });
+    sub = await mine().catch(async err => { const old = await reg.pushManager.getSubscription(); if (!old) throw err; await old.unsubscribe(); return mine(); });
+    await testSoon(); const r = await post({ do: 'on', e: sub.endpoint, code, n: name() });
+    if (!r.ok) return say((WHY[r.why] || 'حصلت مشكلة. جرب تاني.') + (r.sent ? ' (' + r.sent + ' ' + (r.info || '') + ')' : ''));
+    app(r.app); show('on');
+  } catch (err) { say(navigator.onLine ? 'حصلت مشكلة: ' + (err.message || err) : 'مفيش نت دلوقتي.'); } finally { $('on').disabled = false; }
+}
+$('f').onsubmit = turnOn;
+$('try').onclick = async () => { $('try').disabled = true; say(''); try { await testSoon(); const r = await post({ do: 'on', e: sub.endpoint, n: name() }); say(r.ok ? '' : (WHY[r.why] || 'متبعتش. جرب تاني.') + (r.sent ? ' (' + r.sent + ' ' + (r.info || '') + ')' : '')); if (r.ok) $('try').textContent = 'اتبعت. هيوصلك في ثواني'; } catch (e) { say('مفيش نت دلوقتي.'); } setTimeout(() => { $('try').disabled = false; $('try').textContent = 'ابعت إشعار تجربة'; }, 6000); };
+$('off').onclick = async () => { $('off').disabled = true; try { await post({ do: 'off', e: sub.endpoint }); await sub.unsubscribe(); sub = null; show('off'); getKey(); } catch (e) { say('مفيش نت دلوقتي.'); } $('off').disabled = false; };
+start().catch(err => { show('off'); say('حصلت مشكلة: ' + (err.message || err)); });
+})();
+</script>
+</body>
+</html>
